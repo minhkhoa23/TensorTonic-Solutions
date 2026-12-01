@@ -30,6 +30,7 @@ Where:
 ## Breaking Down the Two Cases
 
 **Case 1: Similar pair (y = 0)**
+
 $$
 L = \frac{1}{2} D^2
 $$
@@ -38,6 +39,7 @@ $$
 - No margin involved
 
 **Case 2: Dissimilar pair (y = 1)**
+
 $$
 L = \frac{1}{2} \max(0, m - D)^2
 $$
@@ -90,18 +92,21 @@ Let margin m = 2.0.
 ## The Gradient
 
 **For similar pairs (y = 0):**
+
 $$
 \frac{\partial L}{\partial e_1} = (e_1 - e_2)
 $$
 Gradient points from e2 toward e1, so e1 moves toward e2.
 
 **For dissimilar pairs (y = 1) when D < m:**
+
 $$
 \frac{\partial L}{\partial e_1} = -(m - D) \cdot \frac{e_1 - e_2}{D}
 $$
 Gradient points in the opposite direction, pushing e1 away from e2.
 
 **For dissimilar pairs when D >= m:**
+
 $$
 \frac{\partial L}{\partial e_1} = 0
 $$

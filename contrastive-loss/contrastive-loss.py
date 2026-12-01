@@ -1,28 +1,48 @@
 import numpy as np
 
-def contrastive_loss(a, b, y, margin=1.0, reduction="mean") -> float:
+def contrastive_loss(a: list, b: list, y: list, margin: float = 1.0, reduction: str = "mean") -> float:
     """
-    a, b: arrays of shape (N, D) or (D,)  (will broadcast to (N,D))
-    y:    array of shape (N,) with values in {0,1}; 1=similar, 0=dissimilar
-    margin: float > 0
-    reduction: "mean" (default) or "sum"
-    Return: float
+    Returns the loss as a float.
     """
     # Write code here
-    a = np.asarray(a, dtype = float)
-    b = np.asarray(b, dtype = float)
-    y = np.asarray(y, dtype = float)
+    # Step 1: Convert inputs to NumPy arrays
+    a = np.asarray(a, dtype=float)
+    b = np.asarray(b, dtype=float)
+    y = np.asarray(y, dtype=float).reshape(-1)
+
+    # Step 2: Compute Euclidean distances
+    if a.shape != b.shape:
+        raise ValueError("a and b must have the same shape")
 
     if a.ndim == 1:
-        a = a.reshape(1, -1)
-    if b.ndim == 1:
-        b = b.reshape(1, -1)
+        if len(y) == 1:
+            distances = np.array([np.linalg.norm(a - b)])
+        else:
+            distances = np.abs(a - b)
+    elif a.ndim == 2:
+        distances = np.linalg.norm(a - b, axis=1)
+    else:
+        raise ValueError("a and b must be 1D or 2D")
 
-    y = y.reshape(-1)
+    if len(y) != len(distances):
+        raise ValueError("y must match the number of pairs")
 
-    d = np.linalg.norm(a - b, axis = 1)
-    loss = y * d**2 + (1 - y) * np.maximum(0, margin - d)**2
-    if reduction == 'mean':
-        return float(np.mean(loss))
-    if reduction == 'sum':
-        return float(np.sum(loss))
+    # Step 3: Positive pair loss
+    positive_loss = y * distances**2
+
+    # Step 4: Negative pair loss
+    negative_loss = (
+        (1 - y) *
+        np.maximum(0, margin - distances)**2
+    )
+
+    # Step 5: Total loss for each pair
+    losses = positive_loss + negative_loss
+
+    # Step 6: Apply reduction
+    if reduction == "mean":
+        return float(np.mean(losses))
+    elif reduction == "sum":
+        return float(np.sum(losses))
+    else:
+        raise ValueError("Invalid reduction")
