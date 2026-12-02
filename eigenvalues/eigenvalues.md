@@ -38,6 +38,7 @@ Rearranging:
 $$
 Av - \lambda v = 0
 $$
+
 $$
 (A - \lambda I)v = 0
 $$
