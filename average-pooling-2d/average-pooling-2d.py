@@ -1,30 +1,26 @@
-import numpy as np
 def average_pooling_2d(X: list, pool_size: int) -> list:
     """
     Returns non-overlapping average-pooled windows.
     """
     # Write code here
-    X = np.asarray(X)
-    h, w = X.shape
+    rows = len(X)
+    cols = len(X[0])
 
-    out_h = h // pool_size
+    output = []
 
-    out_w = w // pool_size
+    for i in range(rows // pool_size):
+        row = []
 
-    output = np.zeros((out_h, out_w))
+        for j in range(cols // pool_size):
+            total = 0
 
-    for i in range(out_h):
+            for r in range(pool_size):
+                for c in range(pool_size):
+                    total += X[i * pool_size + r][j * pool_size + c]
 
-        for j in range(out_w):
+            average = total / (pool_size * pool_size)
+            row.append(average)
 
-            window = X[
+        output.append(row)
 
-                i * pool_size:(i + 1) * pool_size,
-
-                j * pool_size:(j + 1) * pool_size
-
-            ]
-
-            output[i, j] = np.mean(window)
-
-    return output.tolist()
+    return output
