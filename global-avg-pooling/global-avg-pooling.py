@@ -1,18 +1,18 @@
 import numpy as np
 
-def global_avg_pool(x):
+def global_avg_pool(x: list) -> np.ndarray:
     """
-    Compute global average pooling over spatial dims.
-    Supports (C,H,W) => (C,) and (N,C,H,W) => (N,C).
+    Returns a spatially averaged NumPy array with shape (C,) or (N, C).
     """
     # Write code here
-    x = np.asarray(x)
+    # Step 1: Convert input to NumPy array
+    x = np.asarray(x, dtype=float)
 
+    # Step 2: Global average pooling
     if x.ndim == 3:
-        return np.mean(x, (1, 2))
+        # Shape: (C, H, W)
+        return np.mean(x, axis=(1, 2))
 
-    if x.ndim == 4:
-        return np.mean(x, (2, 3))
-
-    else:
-        raise ValueError
+    elif x.ndim == 4:
+        # Shape: (N, C, H, W)
+        return np.mean(x, axis=(2, 3))
