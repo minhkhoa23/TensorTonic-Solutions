@@ -51,9 +51,11 @@ $$
 $$
 
 For grid cell $(i, j)$:
+
 $$
 c_x = (j + 0.5) \times \text{stride}
 $$
+
 $$
 c_y = (i + 0.5) \times \text{stride}
 $$
@@ -69,6 +71,7 @@ Given scale $s$ and aspect ratio $r$:
 $$
 w = s \cdot \sqrt{r}
 $$
+
 $$
 h = \frac{s}{\sqrt{r}}
 $$
@@ -89,6 +92,7 @@ The anchor box in (x1, y1, x2, y2) format:
 $$
 x_1 = c_x - \frac{w}{2}, \quad y_1 = c_y - \frac{h}{2}
 $$
+
 $$
 x_2 = c_x + \frac{w}{2}, \quad y_2 = c_y + \frac{h}{2}
 $$

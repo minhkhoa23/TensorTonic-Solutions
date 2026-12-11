@@ -1,39 +1,36 @@
-import numpy as np
-def generate_anchors(feature_size, image_size, scales, aspect_ratios):
+def generate_anchors(feature_size: int, image_size: float, scales: list[float], aspect_ratios: list[float]) -> list[list[float]]:
     """
-    Generate anchor boxes for object detection.
+    Returns a list of [x1, y1, x2, y2] anchor boxes.
     """
     # Write code here
-    if isinstance(feature_size, int):
-        feature_h = feature_w = feature_size
-    else:
-        feature_h, feature_w = feature_size
-
-    if isinstance(image_size, int):
-        image_h = image_w = image_size
-    else:
-        image_h, image_w = image_size
-
-    stride_y = image_h / feature_h
-    stride_x = image_w / feature_w
-
     anchors = []
 
-    for i in range(feature_h):
-        for j in range(feature_w):
-            center_y = (i + 0.5) * stride_y
-            center_x = (j + 0.5) * stride_x
+    # Step 1: Compute stride
+    stride = image_size / feature_size
 
-            for scale in scales:
-                for ratio in aspect_ratios:
-                    w = scale * np.sqrt(ratio)
-                    h = scale / np.sqrt(ratio)
+    # Step 2: Iterate over feature map
+    for i in range(feature_size):
+        for j in range(feature_size):
 
-                    x_min = center_x - w / 2
-                    y_min = center_y - h / 2
-                    x_max = center_x + w / 2
-                    y_max = center_y + h / 2
+            # Compute center coordinates
+            cx = (j + 0.5) * stride
+            cy = (i + 0.5) * stride
 
-                    anchors.append([x_min, y_min, x_max, y_max])
+            # Step 3: Iterate over scales
+            for s in scales:
+
+                # Step 4: Iterate over aspect ratios
+                for r in aspect_ratios:
+
+                    w = s * math.sqrt(r)
+                    h = s / math.sqrt(r)
+
+                    # Step 5: Compute box coordinates
+                    x1 = cx - w / 2
+                    y1 = cy - h / 2
+                    x2 = cx + w / 2
+                    y2 = cy + h / 2
+
+                    anchors.append([x1, y1, x2, y2])
 
     return anchors
