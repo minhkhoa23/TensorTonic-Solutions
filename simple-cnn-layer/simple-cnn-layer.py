@@ -1,39 +1,43 @@
 import numpy as np
 
-def conv2d(x, W, b):
+def conv2d(x: list, W: list, b: list) -> np.ndarray:
     """
-    Simple 2D convolution layer forward pass.
-    Valid padding, stride=1.
+    Returns the convolved batch as a floating-point NumPy array.
     """
     # Write code here
-    x = np.asarray(x)
-    W = np.asarray(W)
-    b = np.asarray(b)
+    # Step 1: Convert to NumPy arrays
+    x = np.asarray(x, dtype=float)
+    W = np.asarray(W, dtype=float)
+    b = np.asarray(b, dtype=float)
 
+    # Step 2: Get dimensions
     N, C_in, H, width = x.shape
+    C_out, _, kH, kW = W.shape
 
-    C_out, C_in_w, KH, KW = W.shape
+    # Step 3: Calculate output dimensions
+    outH = H - kH + 1
+    outW = width - kW + 1
 
-    if C_in != C_in_w:
-        raise ValueError('input error')
+    # Step 4: Initialize output
+    output = np.zeros(
+        (N, C_out, outH, outW),
+        dtype=float
+    )
 
-    H_out = H - KH + 1
-    W_out = width - KW + 1
-
-    y = np.zeros((N, C_out, H_out, W_out), dtype = float)
-
+    # Step 5: Perform convolution
     for n in range(N):
-        for c_out in range(C_out):
-            for i in range(H_out):
-                for j in range(W_out):
-                    region = x[
-                        n,
-                        :,
-                        i:i + KH,
-                        j:j + KW
+        for f in range(C_out):
+            for i in range(outH):
+                for j in range(outW):
+
+                    patch = x[
+                        n, :,
+                        i:i+kH,
+                        j:j+kW
                     ]
 
-                    y[n, c_out, i, j] = (
-                        np.sum(region * W[c_out]) + b[c_out]
+                    output[n, f, i, j] = (
+                        np.sum(patch * W[f]) + b[f]
                     )
-    return y
+
+    return output
