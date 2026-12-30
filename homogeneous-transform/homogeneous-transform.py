@@ -1,21 +1,26 @@
 import numpy as np
 
-def apply_homogeneous_transform(T, points):
+def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
     """
-    Apply 4x4 homogeneous transform T to 3D point(s).
+    Returns transformed points with shape (3,) or (N, 3).
     """
-    # Your code here
-    T = np.asarray(T, dtype = float)
-    points = np.asarray(points, dtype = float)
+    # Write code here
+    T = np.asarray(T, dtype=float)
+    points = np.asarray(points, dtype=float)
 
-    if points.ndim == 1:
-        p_h = np.append(points, 1.0)
-        transformed = T @ p_h
-        return transformed[:3]
+    # Check whether input is a single point
+    single_point = points.ndim == 1
+    points = np.atleast_2d(points)
 
+    # Convert to homogeneous coordinates
     ones = np.ones((points.shape[0], 1))
-    p_h = np.hstack([points, ones])
+    points_h = np.concatenate([points, ones], axis=1)
 
-    transformed = p_h @ T.T
+    # Apply transformation
+    transformed = points_h @ T.T
 
-    return transformed[:, :3]
+    # Convert back to 3D coordinates
+    result = transformed[:, :3] / transformed[:, 3:4]
+
+    # Restore original shape
+    return result[0] if single_point else result
