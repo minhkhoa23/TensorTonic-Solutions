@@ -5,22 +5,20 @@ def apply_homogeneous_transform(T: list, points: list) -> np.ndarray:
     Returns transformed points with shape (3,) or (N, 3).
     """
     # Write code here
-    T = np.asarray(T, dtype=float)
-    points = np.asarray(points, dtype=float)
+    T = np.array(T, dtype=float)
+    points = np.array(points, dtype=float)
 
-    # Check whether input is a single point
-    single_point = points.ndim == 1
-    points = np.atleast_2d(points)
+    if points.ndim == 1:
+        homogeneous = np.append(points, 1)
+        transformed = T @ homogeneous
 
-    # Convert to homogeneous coordinates
-    ones = np.ones((points.shape[0], 1))
-    points_h = np.concatenate([points, ones], axis=1)
+        return transformed[:3] / transformed[3]
 
-    # Apply transformation
-    transformed = points_h @ T.T
+    else:
+        ones = np.ones((points.shape[0], 1))
 
-    # Convert back to 3D coordinates
-    result = transformed[:, :3] / transformed[:, 3:4]
+        homogeneous = np.hstack((points, ones))
 
-    # Restore original shape
-    return result[0] if single_point else result
+        transformed = homogeneous @ T.T
+
+        return transformed[:, :3] / transformed[:, 3:4]
